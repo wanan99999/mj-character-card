@@ -64,7 +64,7 @@ footer{margin-top:60px;color:var(--mute);font-size:13px;border-top:1px solid var
 </header>
 
 <nav>
-<a href="#style">风格拆解</a><a href="#flow">工作流</a><a href="#base">万能底座咒语</a><a href="#roles">人设咒语库</a><a href="#shot">镜头与氛围</a><a href="#face">锁脸出系列</a><a href="#post">后期加字</a><a href="#params">参数大全</a><a href="#cmd">命令与按钮</a><a href="#kw">关键词词库</a><a href="#faq">避坑</a>
+<a href="#style">风格拆解</a><a href="#flow">工作流</a><a href="#base">万能底座咒语</a><a href="#roles">人设咒语库</a><a href="#shot">镜头与氛围</a><a href="#face">锁脸出系列</a><a href="#post">后期加字</a><a href="#params">参数大全</a><a href="#cmd">命令与按钮</a><a href="#kw">关键词词库</a><a href="#faq">避坑</a><a href="#host">图床</a>
 </nav>
 
 <!-- 1 -->
@@ -303,6 +303,32 @@ footer{margin-top:60px;color:var(--mute);font-size:13px;border-top:1px solid var
 <tr><td>咒语被拦截（Banned prompt）</td><td>去掉暴露、血腥类词；年龄一律写 <code>in his 20s</code> 等成年人；校园人设写 <code>college student</code></td></tr>
 </table>
 <div class="note"><b>版权与合规</b>：只做原创角色；不要用真人明星的脸或照片当 <code>--oref/--cref</code>，也不要把别人的卡面直接当参考图去做商用卡，会有侵权风险。用 MJ 生成的图商用，需要有效的付费订阅（年收入超 100 万美元的公司需 Pro 或 Mega），以 Midjourney 官方服务条款为准。</div>
+
+<!-- 12 -->
+<h2 id="host">十二、参考图上传：免费图床</h2>
+<p class="lead">用 <code>--oref</code> / <code>--cref</code> / <code>--sref</code> 时需要参考图的链接。最省事的是在 MJ 网页版输入框里直接拖图上传；要用链接的话，可以用下面这些免费图床。</p>
+<h3>国内可直接访问</h3>
+<table>
+<tr><th>网站</th><th>特点</th></tr>
+<tr><td><a href="https://imgse.com/" target="_blank" rel="noopener">路过图床 imgse.com</a></td><td>国内访问稳定，免注册，单张约 10MB 以内</td></tr>
+<tr><td><a href="https://sm.ms/" target="_blank" rel="noopener">SM.MS</a></td><td>老牌图床，免费账号有容量上限，国内偶尔较慢</td></tr>
+<tr><td><a href="https://www.superbed.cn/" target="_blank" rel="noopener">聚合图床 superbed.cn</a></td><td>国内节点，免费额度有限</td></tr>
+</table>
+<h3>海外图床（国内可能需要特殊网络）</h3>
+<table>
+<tr><th>网站</th><th>特点</th></tr>
+<tr><td><a href="https://postimages.org/" target="_blank" rel="noopener">Postimages</a></td><td>免注册，能直接拿到图片直链，很适合给 MJ 用</td></tr>
+<tr><td><a href="https://imgbb.com/" target="_blank" rel="noopener">ImgBB</a></td><td>免注册，可设置自动删除时间</td></tr>
+<tr><td><a href="https://catbox.moe/" target="_blank" rel="noopener">Catbox</a></td><td>单文件最大 200MB，永久保存，直接给链接</td></tr>
+<tr><td><a href="https://imgur.com/" target="_blank" rel="noopener">Imgur</a></td><td>最大最老牌，国内大陆打不开</td></tr>
+</table>
+<h3>不用图床的办法</h3>
+<ul>
+<li><b>MJ 网页版</b>（<a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a>）：把图拖进输入框，选作人物参考、风格参考或图片提示即可。</li>
+<li><b>Discord</b>：把图发到和 MJ Bot 的私聊里，右键图片「复制链接」。</li>
+<li><b>GitHub</b>：建一个公开仓库放图，链接写成 <code>https://cdn.jsdelivr.net/gh/用户名/仓库名/图片名.jpg</code>，长期稳定，但仓库是公开的。</li>
+</ul>
+<div class="note"><b>注意</b>：给 MJ 的必须是<b>图片直链</b>（以 .jpg / .png / .webp 结尾、打开只有一张图），不能是带网页的分享页。原创角色的定妆照放公开图床，别人也能看到和下载，介意的话用 MJ 网页版直接上传。各图床的免费政策和访问情况可能随时变化。</div>
 
 <footer>整理于 2026-12 · 参数以 Midjourney 官方文档为准，版本更新后个别参数可能变化。</footer>
 </div>
