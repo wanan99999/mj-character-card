@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJ 角色卡跑图教程 · 咒语大全（AI 聊天角色封面风）</title>
+<meta name="description" content="Midjourney 跑 AI 聊天/剧情角色卡封面：风格拆解、工作流、人设咒语库、锁脸方法、后期加字、参数与命令大全。">
+<style>
+:root{--bg:#0e0f12;--panel:#17191e;--panel2:#1e2128;--line:#2a2e37;--ink:#e8e6e3;--mute:#9a9ca3;--acc:#c8475a;--acc2:#d9b27c;--code:#101216}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--acc2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+header h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:.5px}
+header h1 span{color:var(--acc)}
+header p{color:var(--mute);margin:0}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,15,18,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px;padding:10px 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--mute);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:20px}
+nav a:hover{color:var(--ink);border-color:var(--acc)}
+h2{font-size:22px;margin:52px 0 6px;padding-left:12px;border-left:4px solid var(--acc)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc2)}
+.lead{color:var(--mute);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--acc2);font-weight:600;white-space:nowrap}
+td code,p code,li code{background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;color:#f0c9a0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 4px;font-size:15px}
+.card .tag{display:inline-block;font-size:12px;color:var(--mute);margin-right:6px}
+.card .tag::before{content:"●";color:var(--acc);margin-right:3px;font-size:9px;vertical-align:2px}
+.pbox{position:relative;margin:10px 0 16px}
+.pbox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px;white-space:pre-wrap;word-break:break-word;font:13px/1.65 Consolas,"SFMono-Regular",monospace;color:#e9dccb}
+.pbox button{position:absolute;top:8px;right:8px;background:var(--acc);color:#fff;border:0;border-radius:6px;font-size:12px;padding:3px 10px;cursor:pointer;opacity:.9}
+.pbox button.ok{background:#3a8a5a}
+.pbox .lbl{font-size:12px;color:var(--mute);margin-bottom:4px}
+ol li,ul li{margin:4px 0}
+.note{background:var(--panel);border-left:3px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;color:#d6d3cf;margin:14px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.kw span{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;cursor:pointer}
+.kw span:hover{border-color:var(--acc)}
+.kw span i{font-style:normal;color:var(--mute);margin-left:4px;font-size:12px}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.mock{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(160deg,#3a3d45,#15161a 55%,#0b0b0d);position:relative;overflow:hidden;border:1px solid var(--line)}
+.mock .face{position:absolute;inset:8% 12% 34%;border:1px dashed #6a6d75;border-radius:50% 50% 45% 45%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9a9ca3}
+.mock .name{position:absolute;left:10%;top:30%;writing-mode:vertical-rl;font-size:26px;color:#f3efe9;font-family:"STXingkai","华文行楷","KaiTi",serif;text-shadow:0 0 6px #000}
+.mock .seal{position:absolute;left:24%;top:58%;width:14px;height:22px;background:var(--acc);border-radius:2px}
+.mock .bottom{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:10px;font-size:11px;color:#ddd;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.mock .bottom b{font-size:10px;color:#bbb;font-weight:400}
+footer{margin-top:60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:640px){header h1{font-size:23px}.layout{grid-template-columns:1fr}.mock{max-width:220px}th{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>MJ 角色卡跑图教程 · <span>咒语大全</span></h1>
+<p>专门针对 AI 聊天 / 剧情平台的<strong>角色卡封面</strong>：半写实厚涂男主、冷白皮、碎发遮眼、低饱和暗调、竖版近景，后期叠书法名字与标签。<br>适用 Midjourney V7 与 Niji 6（网页版 midjourney.com 与 Discord 通用）。所有咒语点「复制」即可用。</p>
+</header>
+
+<nav>
+<a href="#style">风格拆解</a><a href="#flow">工作流</a><a href="#base">万能底座咒语</a><a href="#roles">人设咒语库</a><a href="#shot">镜头与氛围</a><a href="#face">锁脸出系列</a><a href="#post">后期加字</a><a href="#params">参数大全</a><a href="#cmd">命令与按钮</a><a href="#kw">关键词词库</a><a href="#faq">避坑</a>
+</nav>
+
+<!-- 1 -->
+<h2 id="style">一、这类角色卡的风格拆解</h2>
+<p class="lead">先看懂“为什么好看”，咒语才写得准。这类封面几乎都由下面 8 个要素叠出来，缺一两个就会变成普通 AI 帅哥图。</p>
+<div class="layout">
+<div class="mock"><div class="face">人物占画面 60–75%<br>脸在上半部</div><div class="name">沈 砚</div><div class="seal"></div><div class="bottom"><span>● 年上 ● 霸总 ● 纯爱</span><b>【标题文案】一句话钩子……</b></div></div>
+<table>
+<tr><th>要素</th><th>具体表现</th><th>对应咒语</th></tr>
+<tr><td>画风</td><td>介于二次元和真人之间的半写实厚涂，皮肤有光泽质感</td><td><code>semi-realistic anime style, 2.5D, painterly, korean manhwa aesthetic</code></td></tr>
+<tr><td>皮肤</td><td>冷白皮、瓷感，鼻尖/眼周/耳朵微红</td><td><code>porcelain pale skin, flushed nose tip and cheeks</code></td></tr>
+<tr><td>五官</td><td>锋利下颌、高鼻梁、狭长眼、半眯眼、红润嘴唇</td><td><code>sharp jawline, high nose bridge, narrow half-lidded eyes, glossy red lips</code></td></tr>
+<tr><td>头发</td><td>蓬乱碎发、刘海遮眼，发丝根根分明</td><td><code>messy layered hair, bangs covering eyes, detailed hair strands</code></td></tr>
+<tr><td>配饰</td><td>耳钉、银链、纹身、疤痕、泪痣</td><td><code>silver ear piercings, chain necklace, beauty mark under eye</code></td></tr>
+<tr><td>色调</td><td>低饱和、冷灰黑为主，只留一点红（唇、印章、酒）</td><td><code>desaturated, muted cool tones, monochrome with red accent</code></td></tr>
+<tr><td>光线</td><td>暗调电影光、侧光、轮廓光，颗粒感</td><td><code>low-key cinematic lighting, side light, film grain</code></td></tr>
+<tr><td>构图</td><td>竖版近景/特写，自拍或仰视视角，人物塞满画面</td><td><code>close-up, selfie angle, face filling the frame --ar 3:4</code></td></tr>
+</table>
+</div>
+<div class="note">名字（竖排书法字 + 红印章）、底部标签和标题文案<b>都是后期加的</b>，MJ 写不好中文，不要在咒语里让它写字。详见「后期加字」。</div>
+
+<!-- 2 -->
+<h2 id="flow">二、完整工作流（6 步）</h2>
+<ol class="steps">
+<li><b>定人设</b>：写一行设定——年龄（一律写 20 岁以上成年人）、身份、性格标签、发色发型、一件标志性单品（如黑皮衣、金丝眼镜、红绳）。</li>
+<li><b>跑定妆照</b>：用「万能底座 + 人设」跑近景，<code>--r 4</code> 一次跑 16 张，挑脸最对的一张 U 出来保存。这张就是这个角色的“身份证”。</li>
+<li><b>锁脸</b>：V7 用 <code>--oref 定妆照链接 --ow 150</code>；Niji 6 用 <code>--cref 定妆照链接 --cw 80</code>。画风再用 <code>--sref</code> 锁住。</li>
+<li><b>跑封面和剧情图</b>：只换动作、场景、服装、表情，锁脸参数不动，一个角色出 4–10 张（封面、日常、高光剧情、表情差分）。</li>
+<li><b>修图</b>：脸崩、手崩用 Vary (Region) 框选重绘；满意后 Upscale (Subtle) 放大。</li>
+<li><b>后期</b>：按平台尺寸裁切（多为 3:4），底部加暗色渐变，叠书法名字、印章、标签、标题。</li>
+</ol>
+
+<!-- 3 -->
+<h2 id="base">三、万能底座咒语（先背这一条）</h2>
+<p class="lead">底座 = 画风 + 质感 + 色调 + 光线 + 参数，所有人设共用。人设部分插在 <code>[ ]</code> 位置。</p>
+
+<div class="pbox"><div class="lbl">底座 A · Niji 6（更“二次元厚涂”，最贴近截图）</div><pre>close-up portrait of [人设描述], semi-realistic anime style, 2.5D painterly, korean manhwa aesthetic, porcelain pale skin, flushed nose tip and cheeks, sharp jawline, narrow half-lidded eyes, glossy red lips, messy layered hair with bangs covering eyes, detailed hair strands, desaturated muted cool tones, low-key cinematic lighting, soft rim light, film grain, shallow depth of field --ar 3:4 --niji 6 --style raw --s 180</pre></div>
+
+<div class="pbox"><div class="lbl">底座 B · V7（更“写实”，皮肤和布料质感更强）</div><pre>close-up portrait of [人设描述], semi-realistic digital painting, between anime and photorealistic, flawless porcelain pale skin with subtle blush, sharp jawline, narrow half-lidded eyes, red lips, messy layered hair covering eyes, desaturated cool grey palette, moody low-key lighting, cinematic, film grain --ar 3:4 --v 7 --s 250 --style raw</pre></div>
+
+<div class="pbox"><div class="lbl">把底座存成快捷参数（Discord 用，以后只打 --card）</div><pre>/prefer option set  option: card  value: --ar 3:4 --niji 6 --style raw --s 180 --no text, watermark, signature</pre></div>
+
+<div class="note"><b>调味规则</b>：想更“二次元”→ 用 Niji、<code>--s</code> 调到 250+；想更“真人感”→ 用 V7、加 <code>photorealistic skin texture</code>、<code>--s</code> 降到 100；觉得太“AI 塑料脸”→ 加 <code>--style raw</code> 和 <code>film grain, subtle skin texture</code>。</div>
+
+<!-- 4 -->
+<h2 id="roles">四、人设咒语库（12 类热门人设）</h2>
+<p class="lead">每条都已经含底座，复制即可直接跑；做同一角色的系列图时在末尾加锁脸参数。</p>
+
+<div class="grid">
+<div class="card"><h4>西装霸总 / 年上</h4><span class="tag">霸总</span><span class="tag">年上</span><span class="tag">都市</span>
+<div class="pbox"><pre>close-up of a cold handsome CEO in his early 30s, slicked back black hair with loose strands, silver rimless glasses, black three-piece suit, dark red tie, silver brooch, holding a glass of red wine, leaning back on a black leather sofa, indifferent gaze looking down at viewer, night city window behind, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated cool tones with red accent, low-key cinematic lighting, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>痞帅叼烟 / 坏男人</h4><span class="tag">痞帅</span><span class="tag">拉扯</span>
+<div class="pbox"><pre>close-up of a handsome bad boy in his 20s, messy black hair falling over narrow eyes, a cigarette between lips, thin smoke curling up, small scar on cheekbone, silver ear piercings, open black shirt, smirk, head tilted, dark background, semi-realistic anime style, 2.5D painterly, porcelain pale skin, flushed cheeks, desaturated muted tones, side lighting, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>黑皮衣冷脸 / 网恋</h4><span class="tag">冷脸</span><span class="tag">网恋</span><span class="tag">现代</span>
+<div class="pbox"><pre>close-up of a cool young man in his 20s, silver grey messy hair, black turtleneck under a glossy black leather jacket, hand touching his jaw, cold expression, half-lidded eyes looking at viewer, dim bar with warm bokeh lights behind, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated cool tones, cinematic lighting, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>颓废厌世 / 碎发遮眼</h4><span class="tag">暗恋</span><span class="tag">酸涩</span><span class="tag">救赎</span>
+<div class="pbox"><pre>close-up of a melancholic young man in his 20s, long messy brown hair covering half his face, tired half-lidded eyes with faint dark circles, flushed nose tip, oversized brown coat with a polka-dot scarf, wind blowing hair, grey seaside behind, overcast light, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated muted brown and grey palette, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>躺床自拍 / 黏人</h4><span class="tag">日常</span><span class="tag">纯爱</span>
+<div class="pbox"><pre>selfie angle close-up of a handsome young man in his 20s lying on white pillows, messy black hair spread on the pillow, sleepy half-lidded eyes looking at viewer, flushed cheeks, black leather jacket slipping off one shoulder, silver chain necklace, soft morning light, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated cool tones, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>白毛病娇</h4><span class="tag">病娇</span><span class="tag">强制爱</span>
+<div class="pbox"><pre>extreme close-up of a beautiful young man in his 20s, messy pure white hair falling over pale pink eyes, porcelain skin, flushed eyelids, faint red marks around the eyes, slightly parted red lips, obsessive gentle smile, looking straight at viewer, dark background, soft top light, semi-realistic anime style, 2.5D painterly, desaturated palette, film grain --ar 3:4 --niji 6 --style raw --s 200</pre></div></div>
+
+<div class="card"><h4>金发韩系 / 乐队</h4><span class="tag">韩高</span><span class="tag">网恋</span>
+<div class="pbox"><pre>close-up of a handsome young man in his 20s, messy platinum blonde hair, blue grey eyes, silver hoop earring, white striped shirt with black embroidered vest, holding an electric guitar, slightly pouting lips, dim music room, semi-realistic anime style, korean idol aesthetic, 2.5D painterly, porcelain pale skin, flushed nose tip, desaturated cool tones, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>大学球场 / 狗系</h4><span class="tag">校园</span><span class="tag">狗男</span><span class="tag">bg</span>
+<div class="pbox"><pre>selfie angle close-up of a cheerful college athlete in his early 20s, messy wine red hair, navy basketball jersey, tribal tattoo on upper arm, silver earrings, playful grin, indoor basketball court behind, semi-realistic anime style, 2.5D painterly, porcelain pale skin, flushed cheeks, muted colors, natural light, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>古风修仙 / 玄幻师尊</h4><span class="tag">古风</span><span class="tag">修仙</span><span class="tag">年上</span>
+<div class="pbox"><pre>close-up of an ethereal immortal cultivator, a man appearing in his late 20s, long straight black hair with loose strands across the face, red cinnabar mark on forehead, cold phoenix eyes, pale lips, white and black layered hanfu, misty dark background, semi-realistic Chinese xianxia style, 2.5D painterly, porcelain pale skin, desaturated ink tones with a touch of red, soft diffused light, film grain --ar 3:4 --niji 6 --style raw --s 200</pre></div></div>
+
+<div class="card"><h4>东南亚 / 危险男人</h4><span class="tag">黑道</span><span class="tag">救赎</span>
+<div class="pbox"><pre>close-up of a dangerous handsome man in his late 20s, slicked black hair with strands on forehead, black silk shirt, tattoos on forearm, cigarette in mouth with smoke, pointing a handgun toward the camera, cold stare, dark stairwell, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated monochrome tones, harsh side lighting, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div></div>
+
+<div class="card"><h4>娱乐圈影帝 / 赤膊</h4><span class="tag">娱乐圈</span><span class="tag">热脸骚</span>
+<div class="pbox"><pre>close-up of a famous movie star in his late 20s, tousled black hair, toned bare shoulders and chest, small scratch marks on shoulder, cigarette in mouth, lazy confident smirk, leaning against an ornate gold mirror frame, warm golden lighting, semi-realistic painterly style, 2.5D, tan skin with glossy highlights, muted warm sepia tones, film grain --ar 3:4 --niji 6 --style raw --s 200</pre></div></div>
+
+<div class="card"><h4>兽耳 / 猫系男友</h4><span class="tag">猫u</span><span class="tag">奶狗</span>
+<div class="pbox"><pre>close-up of a cute handsome young man in his 20s with black cat ears, messy black hair, grey eyes with long lashes, flushed nose and cheeks, pouting, white oversized hoodie with blue star prints, black choker, sitting in a messy cozy room, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated cool tones, soft lighting, film grain --ar 3:4 --niji 6 --style raw --s 200</pre></div></div>
+</div>
+
+<h3>女主 / 女性角色同理</h3>
+<div class="pbox"><pre>close-up portrait of a beautiful young woman in her 20s, [发型发色], [服装], [表情], semi-realistic anime style, 2.5D painterly, porcelain pale skin, flushed cheeks, glossy lips, long lashes, desaturated muted tones, soft cinematic lighting, film grain --ar 3:4 --niji 6 --style raw --s 180</pre></div>
+
+<!-- 5 -->
+<h2 id="shot">五、镜头、姿势与氛围细节</h2>
+<p class="lead">角色卡靠“氛围感”出圈，同一张脸换镜头就是新的一张卡。点词条即可复制。</p>
+<h3>镜头 / 视角</h3>
+<div class="kw">
+<span>extreme close-up<i>大特写</i></span><span>close-up<i>特写</i></span><span>bust shot<i>胸像</i></span><span>cowboy shot<i>到大腿</i></span><span>selfie angle<i>自拍视角</i></span><span>from below<i>仰视</i></span><span>from above<i>俯视</i></span><span>dutch angle<i>倾斜构图</i></span><span>over the shoulder<i>过肩</i></span><span>face filling the frame<i>脸塞满画面</i></span><span>cropped at chest<i>截到胸口</i></span><span>POV, looking at viewer<i>看向你</i></span>
+</div>
+<h3>姿势 / 动作</h3>
+<div class="kw">
+<span>hand on face<i>手托脸</i></span><span>touching his jaw<i>摸下巴</i></span><span>lying on pillows<i>躺枕头</i></span><span>leaning back on sofa<i>靠沙发</i></span><span>leaning against wall<i>靠墙</i></span><span>cigarette in mouth<i>叼烟</i></span><span>loosening his tie<i>扯领带</i></span><span>head tilted<i>歪头</i></span><span>reaching hand toward viewer<i>向你伸手</i></span><span>holding wine glass<i>拿红酒杯</i></span><span>biting lip<i>咬唇</i></span><span>looking back over shoulder<i>回眸</i></span>
+</div>
+<h3>情绪 / 眼神</h3>
+<div class="kw">
+<span>half-lidded eyes<i>半眯眼</i></span><span>cold indifferent gaze<i>冷漠</i></span><span>smirk<i>坏笑</i></span><span>gentle smile<i>温柔</i></span><span>teary eyes<i>含泪</i></span><span>sleepy<i>困倦</i></span><span>obsessive gaze<i>偏执</i></span><span>pouting<i>委屈嘟嘴</i></span><span>flustered blush<i>害羞脸红</i></span><span>dangerous stare<i>危险眼神</i></span>
+</div>
+<h3>氛围细节（点睛用，每张只加 1–2 个）</h3>
+<div class="kw">
+<span>beauty mark under eye<i>泪痣</i></span><span>band-aid on cheek<i>创可贴</i></span><span>small scar<i>小疤</i></span><span>red string bracelet<i>红绳</i></span><span>silver ear cuffs<i>耳骨夹</i></span><span>thin smoke<i>烟雾</i></span><span>rain drops on face<i>雨滴</i></span><span>wet hair<i>湿发</i></span><span>falling petals<i>花瓣</i></span><span>backlit hair glow<i>发丝逆光</i></span><span>window blinds shadow<i>百叶窗光影</i></span><span>neon reflection<i>霓虹反光</i></span>
+</div>
+
+<!-- 6 -->
+<h2 id="face">六、锁脸：同一个角色出一整套卡</h2>
+<p class="lead">平台上一个角色通常要封面 + 多张剧情图，脸必须一致。三件套：<b>人物参考</b>锁脸、<b>风格参考</b>锁画风、<b>固定外貌描述</b>兜底。</p>
+<table>
+<tr><th>方法</th><th>写法</th><th>强度</th><th>用在哪</th></tr>
+<tr><td>全能参考 Omni Reference</td><td><code>--oref 定妆照链接 --ow 150</code></td><td>1–1000，默认 100；角色卡建议 100–250</td><td>V7（不支持 --cref）</td></tr>
+<tr><td>角色参考 Character Reference</td><td><code>--cref 定妆照链接 --cw 80</code></td><td>0–100；0 只锁脸，100 连衣服发型一起锁</td><td>Niji 6、V6.1</td></tr>
+<tr><td>风格参考 Style Reference</td><td><code>--sref 喜欢的画风图链接 --sw 200</code></td><td>0–1000，默认 100</td><td>统一一整个系列的画风与色调</td></tr>
+<tr><td>种子 Seed</td><td><code>--seed 2486</code></td><td>任意整数</td><td>只改一两个词做对比</td></tr>
+<tr><td>固定外貌描述</td><td>每张都复制同一段“发型+眼睛+标志配饰”</td><td>—</td><td>所有版本都要做</td></tr>
+</table>
+<div class="pbox"><div class="lbl">示例：同一个霸总，换成“深夜加班”剧情图（Niji 6）</div><pre>close-up of a cold handsome CEO in his early 30s, slicked back black hair with loose strands, silver rimless glasses, white shirt with sleeves rolled up, loosened dark red tie, rubbing his temple at a desk, tired eyes, office at night lit by a desk lamp, semi-realistic anime style, 2.5D painterly, porcelain pale skin, desaturated cool tones, low-key lighting, film grain --ar 3:4 --niji 6 --style raw --s 180 --cref 定妆照链接 --cw 60</pre></div>
+<div class="pbox"><div class="lbl">示例：同一角色，V7 写法</div><pre>[同上提示词] --ar 3:4 --v 7 --style raw --s 250 --oref 定妆照链接 --ow 150</pre></div>
+<ul>
+<li><b>换衣服保脸</b>：<code>--cw 0~30</code> 或 <code>--ow 50~100</code>，提示词写清楚新衣服。</li>
+<li><b>表情差分</b>：<code>expression sheet, same character, 4 expressions: cold, smirk, blushing, angry, headshots --ar 1:1</code></li>
+<li><b>找画风</b>：先用 <code>--sref random</code> 抽风格，抽到喜欢的，把生成结果里的 sref 编号记下来反复用。</li>
+<li><b>反推</b>：看到喜欢的卡面，用 <code>/describe</code> 上传（网页版拖进输入框点 Describe），能拿到 4 条参考咒语，再按本页底座改。</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="post">七、后期：书法名字、印章、标签</h2>
+<p class="lead">截图里的竖排名字、红印章、底部标签和标题全是后期叠上去的。手机用醒图、美图秀秀、黄油相机，电脑用 PS 或稿定设计都行。</p>
+<ol class="steps">
+<li><b>裁切</b>：按平台封面比例裁（常见 3:4，也有 9:16），人脸放在上半部，<b>底部留出约 1/4</b> 给标签和标题。</li>
+<li><b>底部压暗</b>：加一层从透明到黑的渐变（不透明度 60–85%），保证白色文字看得清。</li>
+<li><b>名字</b>：竖排书法字，放在人物脸旁的空处，白色或米白，加 2–4px 的黑色外发光；字号占画面高度 1/4 左右。</li>
+<li><b>红印章 / 拼音小字</b>：名字下方加一个小红方块或手写拼音，增加“设计感”。红色只用这一处，和画面里的唇色呼应。</li>
+<li><b>标签与标题</b>：通常由平台自动生成；自己做宣传图时用小号黑底圆角标签 + 一句钩子文案。</li>
+</ol>
+<div class="note"><b>字体</b>：优先用免费可商用的书法/手写字体，下载前在字体官网确认授权；不要用来源不明的“破解版”商用字体，平台封面属于公开传播，有被追责的风险。</div>
+
+<!-- 8 -->
+<h2 id="params">八、参数大全</h2>
+<p class="lead">参数写在咒语最后：空格 + 两个半角短横线 + 参数名 + 空格 + 值。参数之间不加逗号。</p>
+<table>
+<tr><th>参数</th><th>作用</th><th>取值 / 默认</th><th>角色卡建议</th></tr>
+<tr><td><code>--ar</code></td><td>画面比例</td><td>默认 1:1</td><td>封面 3:4；手机壁纸/长图 9:16；三视图 16:9</td></tr>
+<tr><td><code>--niji 6</code></td><td>动漫模型</td><td>—</td><td>这类半写实二次元首选</td></tr>
+<tr><td><code>--v 7</code></td><td>主模型版本（默认 7，可选 6.1、6）</td><td>—</td><td>要更写实时用</td></tr>
+<tr><td><code>--style raw</code></td><td>减少 MJ 自动美化，更听咒语</td><td>开/关</td><td>建议常开，脸更有质感</td></tr>
+<tr><td><code>--s</code> / <code>--stylize</code></td><td>艺术化程度</td><td>0–1000，默认 100</td><td>150–250</td></tr>
+<tr><td><code>--oref</code> + <code>--ow</code></td><td>全能参考（锁人物）</td><td><code>--ow</code> 1–1000，默认 100</td><td>V7 锁脸 100–250</td></tr>
+<tr><td><code>--cref</code> + <code>--cw</code></td><td>角色参考（锁人物）</td><td><code>--cw</code> 0–100，默认 100</td><td>Niji 6 锁脸 60–100</td></tr>
+<tr><td><code>--sref</code> + <code>--sw</code></td><td>风格参考（图片链接或风格编号）</td><td><code>--sw</code> 0–1000，默认 100</td><td>系列统一画风 100–300</td></tr>
+<tr><td><code>--iw</code></td><td>图片提示权重（链接放咒语最前面时）</td><td>V7 0–3，默认 1</td><td>参考构图 1–2</td></tr>
+<tr><td><code>--seed</code></td><td>固定初始噪声</td><td>0–4294967295</td><td>做对比测试</td></tr>
+<tr><td><code>--no</code></td><td>不要出现的东西</td><td>逗号分隔</td><td><code>--no text, watermark, signature, extra fingers</code></td></tr>
+<tr><td><code>--c</code> / <code>--chaos</code></td><td>4 张图差异度</td><td>0–100，默认 0</td><td>找灵感 20–40，定稿 0</td></tr>
+<tr><td><code>--w</code> / <code>--weird</code></td><td>怪异程度</td><td>0–3000，默认 0</td><td>一般不用</td></tr>
+<tr><td><code>--exp</code></td><td>V7 实验性美学增强</td><td>0–100，默认 0</td><td>5–20 更精致，过高会不听话</td></tr>
+<tr><td><code>--q</code></td><td>渲染精度</td><td>V7：1 / 2 / 4，默认 1</td><td>头发细节不够时用 2</td></tr>
+<tr><td><code>--p</code></td><td>个人审美偏好（需先在网页版给图打分）</td><td>开/关</td><td>形成自己的固定审美</td></tr>
+<tr><td><code>--draft</code></td><td>V7 草稿模式，快、省一半时长</td><td>开/关</td><td>批量试咒语</td></tr>
+<tr><td><code>--r</code> / <code>--repeat</code></td><td>同一咒语重复跑</td><td>视套餐，最多 40</td><td>抽定妆照 <code>--r 4</code></td></tr>
+<tr><td><code>--tile</code></td><td>无缝拼接图案</td><td>开/关</td><td>做卡面背景纹理</td></tr>
+<tr><td><code>--stop</code></td><td>提前停止渲染</td><td>10–100</td><td>想要朦胧感 80–90</td></tr>
+<tr><td><code>--fast</code> / <code>--relax</code> / <code>--turbo</code></td><td>本次出图速度</td><td>—</td><td>不急用 relax 省时长</td></tr>
+<tr><td><code>--stealth</code> / <code>--public</code></td><td>隐私 / 公开（隐私需 Pro 以上）</td><td>—</td><td>原创角色防撞脸用 stealth</td></tr>
+<tr><td><code>--video</code> <code>--motion</code> <code>--loop</code></td><td>图生视频、动作幅度、首尾循环</td><td>motion: low / high</td><td>做会动的角色卡封面</td></tr>
+</table>
+<h3>咒语内语法</h3>
+<ul>
+<li><code>::</code> 分段加权：<code>black leather jacket::2 white hoodie::1</code>，<code>::-0.5</code> 为负权重。</li>
+<li><code>{ }</code> 排列：<code>{black, silver, wine red} hair</code> 一次跑 3 个发色对比，选人设特别好用。</li>
+<li>图片链接放咒语最前面 = 图片提示；放在 <code>--oref/--cref/--sref</code> 后面 = 对应参考。</li>
+</ul>
+
+<!-- 9 -->
+<h2 id="cmd">九、命令与按钮大全</h2>
+<table>
+<tr><th>命令（Discord）</th><th>作用</th><th>角色卡用法</th></tr>
+<tr><td><code>/imagine</code></td><td>输入咒语出 4 张图</td><td>所有出图入口（网页版直接在顶部输入框写）</td></tr>
+<tr><td><code>/describe</code></td><td>上传图片反推 4 条咒语</td><td>拆解喜欢的卡面</td></tr>
+<tr><td><code>/blend</code></td><td>2–5 张图融合</td><td>两个脸混出新角色</td></tr>
+<tr><td><code>/shorten</code></td><td>分析咒语、标出无效词</td><td>咒语太长、特征不生效时排查</td></tr>
+<tr><td><code>/settings</code></td><td>默认版本、风格化、速度、Remix 开关</td><td>默认设成 Niji 6 + Raw + Remix 开</td></tr>
+<tr><td><code>/prefer option set</code></td><td>保存自定义参数组</td><td>把底座存成 <code>--card</code></td></tr>
+<tr><td><code>/prefer option list</code></td><td>查看已存参数组</td><td>—</td></tr>
+<tr><td><code>/prefer suffix</code></td><td>给每条咒语自动加后缀</td><td>自动加 <code>--ar 3:4</code></td></tr>
+<tr><td><code>/prefer remix</code></td><td>开关 Remix</td><td>变体时改衣服/表情</td></tr>
+<tr><td><code>/info</code></td><td>剩余快速时长、队列</td><td>批量前看余额</td></tr>
+<tr><td><code>/fast</code> <code>/relax</code> <code>/turbo</code></td><td>切换速度模式</td><td>—</td></tr>
+<tr><td><code>/stealth</code> <code>/public</code></td><td>隐私 / 公开</td><td>—</td></tr>
+<tr><td><code>/subscribe</code> <code>/help</code></td><td>订阅、帮助</td><td>—</td></tr>
+</table>
+<table>
+<tr><th>按钮</th><th>作用</th><th>角色卡用法</th></tr>
+<tr><td>U1–U4</td><td>取出第 1–4 张单图</td><td>选定妆照</td></tr>
+<tr><td>V1–V4 / 🔄</td><td>以某张再变 4 张 / 整组重跑</td><td>脸对了细节不对时用 V</td></tr>
+<tr><td>Vary (Subtle) / (Strong)</td><td>小幅 / 大幅变体</td><td>Subtle 保脸微调</td></tr>
+<tr><td>Vary (Region)</td><td>框选局部重绘</td><td>修眼睛、修手、换耳钉、去多余烟</td></tr>
+<tr><td>Upscale (Subtle) / (Creative)</td><td>2 倍放大</td><td>成品用 Subtle，Creative 会改脸</td></tr>
+<tr><td>Zoom Out 1.5x / 2x / Custom</td><td>向外扩画面</td><td>特写扩成半身，给底部标签留位</td></tr>
+<tr><td>⬅️➡️⬆️⬇️ Pan</td><td>向一侧延伸画面</td><td>给竖排名字留空白</td></tr>
+<tr><td>Editor / Retexture（网页版）</td><td>扩图、局部重绘、换质感</td><td>上传自己画的草图重新上色</td></tr>
+<tr><td>Animate（网页版）</td><td>图片生成短视频</td><td>会动的封面</td></tr>
+</table>
+
+<!-- 10 -->
+<h2 id="kw">十、关键词词库（点击复制）</h2>
+<h3>画风质感</h3>
+<div class="kw"><span>semi-realistic anime style<i>半写实二次元</i></span><span>2.5D<i>2.5D</i></span><span>painterly<i>厚涂</i></span><span>korean manhwa aesthetic<i>韩漫感</i></span><span>chinese xianxia style<i>仙侠</i></span><span>otome game CG<i>乙游CG</i></span><span>glossy skin highlights<i>皮肤高光</i></span><span>subtle skin texture<i>皮肤纹理</i></span><span>film grain<i>胶片颗粒</i></span><span>detailed hair strands<i>发丝细节</i></span></div>
+<h3>脸与五官</h3>
+<div class="kw"><span>porcelain pale skin<i>冷白皮</i></span><span>flushed nose tip<i>鼻尖红</i></span><span>sharp jawline<i>下颌线</i></span><span>high nose bridge<i>高鼻梁</i></span><span>narrow eyes<i>狭长眼</i></span><span>phoenix eyes<i>丹凤眼</i></span><span>droopy eyes<i>下垂眼</i></span><span>long eyelashes<i>长睫毛</i></span><span>heterochromia<i>异瞳</i></span><span>glossy red lips<i>红唇</i></span><span>dark circles<i>黑眼圈</i></span></div>
+<h3>发型发色</h3>
+<div class="kw"><span>messy layered hair<i>碎发</i></span><span>bangs covering eyes<i>刘海遮眼</i></span><span>wolf cut<i>狼尾</i></span><span>slicked back hair<i>背头</i></span><span>middle part<i>中分</i></span><span>long straight black hair<i>黑长直</i></span><span>half-up hair<i>半扎发</i></span><span>silver grey hair<i>银灰</i></span><span>platinum blonde<i>白金</i></span><span>wine red hair<i>酒红</i></span><span>ash brown hair<i>灰棕</i></span></div>
+<h3>服装</h3>
+<div class="kw"><span>black three-piece suit<i>三件套西装</i></span><span>loosened tie<i>松领带</i></span><span>open collar shirt<i>敞领衬衫</i></span><span>black leather jacket<i>黑皮衣</i></span><span>black turtleneck<i>高领毛衣</i></span><span>oversized hoodie<i>宽大卫衣</i></span><span>trench coat<i>风衣</i></span><span>college uniform<i>学院制服</i></span><span>basketball jersey<i>球衣</i></span><span>layered hanfu<i>汉服</i></span><span>military uniform<i>军装</i></span></div>
+<h3>配饰</h3>
+<div class="kw"><span>silver ear piercings<i>耳钉</i></span><span>chain necklace<i>链条项链</i></span><span>choker<i>颈圈</i></span><span>rimless glasses<i>无框眼镜</i></span><span>gold-rimmed glasses<i>金丝眼镜</i></span><span>rings on fingers<i>戒指</i></span><span>forearm tattoo<i>手臂纹身</i></span><span>cinnabar forehead mark<i>朱砂痣</i></span><span>cat ears<i>猫耳</i></span></div>
+<h3>光线色调</h3>
+<div class="kw"><span>low-key lighting<i>暗调</i></span><span>cinematic lighting<i>电影光</i></span><span>rim light<i>轮廓光</i></span><span>side lighting<i>侧光</i></span><span>soft window light<i>窗光</i></span><span>desaturated<i>低饱和</i></span><span>muted cool tones<i>冷灰调</i></span><span>monochrome with red accent<i>黑白点红</i></span><span>warm sepia tones<i>暖棕调</i></span></div>
+
+<!-- 11 -->
+<h2 id="faq">十一、常见问题与避坑</h2>
+<table>
+<tr><th>问题</th><th>解决办法</th></tr>
+<tr><td>脸太“AI 塑料感”、太网红</td><td>加 <code>--style raw</code>，<code>--s</code> 降到 100–150，加 <code>film grain, subtle skin texture</code></td></tr>
+<tr><td>画面太亮、太鲜艳，不像截图那种</td><td>必加 <code>desaturated, muted cool tones, low-key lighting</code>；<code>--no vibrant colors, bright background</code></td></tr>
+<tr><td>太二次元 / 太真人</td><td>太二次元 → 换 V7 或 <code>--s</code> 降低；太真人 → 换 Niji 6，加 <code>anime style, 2.5D</code></td></tr>
+<tr><td>每张脸都不一样</td><td>先定妆照，再 <code>--cref</code>（Niji 6）或 <code>--oref</code>（V7）锁脸</td></tr>
+<tr><td>V7 里 <code>--cref</code> 没效果</td><td>V7 不支持 <code>--cref</code>，改用 <code>--oref</code></td></tr>
+<tr><td>名字乱码、画面出现怪字</td><td>MJ 不擅长中文，<code>--no text, letters, watermark</code>，名字后期加</td></tr>
+<tr><td>手指多、拿烟的手崩</td><td>Vary (Region) 框手重绘；或改成 <code>cigarette in mouth</code>，不让手入镜</td></tr>
+<tr><td>头发糊成一片</td><td>加 <code>detailed hair strands</code>，<code>--q 2</code>，或 Upscale (Subtle)</td></tr>
+<tr><td>咒语被拦截（Banned prompt）</td><td>去掉暴露、血腥类词；年龄一律写 <code>in his 20s</code> 等成年人；校园人设写 <code>college student</code></td></tr>
+</table>
+<div class="note"><b>版权与合规</b>：只做原创角色；不要用真人明星的脸或照片当 <code>--oref/--cref</code>，也不要把别人的卡面直接当参考图去做商用卡，会有侵权风险。用 MJ 生成的图商用，需要有效的付费订阅（年收入超 100 万美元的公司需 Pro 或 Mega），以 Midjourney 官方服务条款为准。</div>
+
+<footer>整理于 2026-12 · 参数以 Midjourney 官方文档为准，版本更新后个别参数可能变化。</footer>
+</div>
+<script>
+document.querySelectorAll('.pbox').forEach(b=>{const btn=document.createElement('button');btn.textContent='复制';btn.onclick=()=>{navigator.clipboard.writeText(b.querySelector('pre').innerText.trim()).then(()=>{btn.textContent='已复制';btn.classList.add('ok');setTimeout(()=>{btn.textContent='复制';btn.classList.remove('ok')},1200)})};b.appendChild(btn)});
+document.querySelectorAll('.kw span').forEach(s=>{s.title='点击复制';s.onclick=()=>{const t=s.childNodes[0].textContent.trim();navigator.clipboard.writeText(t);s.style.borderColor='#3a8a5a';setTimeout(()=>s.style.borderColor='',800)}});
+</script>
+</body>
+</html>
